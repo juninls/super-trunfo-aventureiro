@@ -1,0 +1,103 @@
+#include <stdio.h>
+#include <string.h>
+
+// Estrutura da carta
+typedef struct {
+    char nome[50];
+    int populacao;
+    float area;
+    float pib;
+    int pontosTuristicos;
+    float densidadeDemografica;
+} Carta;
+
+// Função para mostrar o menu
+void mostrarMenu() {
+    printf("\nEscolha um atributo para comparar:\n");
+    printf("1 - População\n");
+    printf("2 - Área\n");
+    printf("3 - PIB\n");
+    printf("4 - Pontos Turísticos\n");
+    printf("5 - Densidade Demográfica\n");
+    printf("Escolha (1 a 5): ");
+}
+
+// Função para comparar cartas
+void compararCartas(Carta c1, Carta c2, int escolha) {
+    printf("\nComparando %s vs %s\n", c1.nome, c2.nome);
+
+    switch (escolha) {
+        case 1: // População
+            printf("População: %d x %d\n", c1.populacao, c2.populacao);
+            if (c1.populacao > c2.populacao) {
+                printf("Vencedor: %s\n", c1.nome);
+            } else if (c1.populacao < c2.populacao) {
+                printf("Vencedor: %s\n", c2.nome);
+            } else {
+                printf("Empate!\n");
+            }
+            break;
+
+        case 2: // Área
+            printf("Área: %.2f x %.2f\n", c1.area, c2.area);
+            if (c1.area > c2.area) {
+                printf("Vencedor: %s\n", c1.nome);
+            } else if (c1.area < c2.area) {
+                printf("Vencedor: %s\n", c2.nome);
+            } else {
+                printf("Empate!\n");
+            }
+            break;
+
+        case 3: // PIB
+            printf("PIB: %.2f x %.2f\n", c1.pib, c2.pib);
+            if (c1.pib > c2.pib) {
+                printf("Vencedor: %s\n", c1.nome);
+            } else if (c1.pib < c2.pib) {
+                printf("Vencedor: %s\n", c2.nome);
+            } else {
+                printf("Empate!\n");
+            }
+            break;
+
+        case 4: // Pontos Turísticos
+            printf("Pontos Turísticos: %d x %d\n", c1.pontosTuristicos, c2.pontosTuristicos);
+            if (c1.pontosTuristicos > c2.pontosTuristicos) {
+                printf("Vencedor: %s\n", c1.nome);
+            } else if (c1.pontosTuristicos < c2.pontosTuristicos) {
+                printf("Vencedor: %s\n", c2.nome);
+            } else {
+                printf("Empate!\n");
+            }
+            break;
+
+        case 5: // Densidade Demográfica (quanto menor, melhor!)
+            printf("Densidade Demográfica: %.2f x %.2f\n", c1.densidadeDemografica, c2.densidadeDemografica);
+            if (c1.densidadeDemografica < c2.densidadeDemografica) {
+                printf("Vencedor: %s\n", c1.nome);
+            } else if (c1.densidadeDemografica > c2.densidadeDemografica) {
+                printf("Vencedor: %s\n", c2.nome);
+            } else {
+                printf("Empate!\n");
+            }
+            break;
+
+        default:
+            printf("Opção inválida!\n");
+    }
+}
+
+int main() {
+    // Cartas cadastradas previamente
+    Carta carta1 = {"Brasil", 211000000, 8515767.0, 1.8, 12, 24.77};
+    Carta carta2 = {"Japão", 125800000, 377975.0, 5.1, 10, 333.00};
+
+    int escolha;
+
+    mostrarMenu();
+    scanf("%d", &escolha);
+
+    compararCartas(carta1, carta2, escolha);
+
+    return 0;
+}
